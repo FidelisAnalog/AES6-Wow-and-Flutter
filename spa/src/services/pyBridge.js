@@ -8,6 +8,8 @@
  */
 
 // Use globalThis to survive Vite HMR module re-evaluation
+import { assetUrl } from '../config/runtime.js';
+
 let _pyodide = globalThis.__pyodide ?? null;
 let _onStatus = null;
 let _onResult = null;
@@ -67,8 +69,7 @@ async function _init() {
     await _pyodide.loadPackage(['scipy']);
 
     _onStatus?.('Loading analyzer module...');
-    const base = import.meta.env.BASE_URL || '/';
-    const resp = await fetch(`${base}python/wf_core.py`);
+    const resp = await fetch(assetUrl('python/wf_core.py'));
     if (!resp.ok) {
       throw new Error(`Failed to fetch wf_core.py: ${resp.status} ${resp.statusText}`);
     }
