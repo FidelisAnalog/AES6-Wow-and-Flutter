@@ -7,8 +7,7 @@ name: Test and preview channels
 #   <site>/           sends visitors to the repository
 #
 # A Pages deploy replaces the whole site, so both branches are built on every run, whichever was pushed.
-# A branch that does not exist is skipped. Each channel ships its own branch's root wf_core.py, the same
-# file deploy-pages.yml ships.
+# A branch that does not exist is skipped. Each channel ships its own branch's root wf_core.py.
 #
 # Settings this relies on (repository Settings): Pages source "GitHub Actions", and the github-pages
 # environment allowing the test and preview branches to deploy.
