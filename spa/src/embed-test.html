@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>W&amp;F Analyzer: embed test</title>
+<!--
+  A host page that is deliberately unfriendly, for checking the embed build.
+  Serve dist/embed/ over http (the app fetches python/wf_core.py) and open this page.
+
+  The app must look the same here as it does standalone, apart from having no logo and no light/dark
+  switch, and the page around it must keep the ugly styles it sets for itself: the app may not change
+  anything outside its mount.
+-->
+<style>
+  /* Inherited noise: all of this would flow into the mount if it were not cut off. */
+  html { font-size: 16px; }
+  body { margin: 0; padding: 24px; background: #2a1f3d; color: #ffd24a; font: italic 19px/2.4 Georgia, serif;
+         text-align: center; letter-spacing: 3px; word-spacing: 6px; text-transform: uppercase; text-indent: 2em;
+         white-space: pre-wrap; cursor: crosshair; }
+
+  /* Bare-tag rules, the kind every site has. */
+  * { box-sizing: content-box; }
+  h1, h2, h3, h4, h5, h6 { font-size: 48px; color: #ff2bd1; margin: 40px 0; border-bottom: 6px double #ff2bd1; text-shadow: 2px 2px 0 #000; }
+  p { margin: 30px; font-size: 26px; color: #00e5ff; }
+  a { color: #ff0000; text-decoration: line-through wavy; font-weight: 900; }
+  ul, ol { list-style: square inside; padding-left: 60px; margin: 30px; }
+  li { margin: 12px 0; border-left: 4px solid #ff2bd1; }
+  li::before { content: "★ "; color: #ff2bd1; }
+  button { font: bold 22px "Courier New", monospace; color: #000; background: #ff2bd1; border: 5px ridge #fff; border-radius: 0; padding: 20px; margin: 10px; text-transform: uppercase; }
+  input, select, textarea { font: 20px "Courier New", monospace; background: #ffd24a; color: #000; border: 4px dashed #000; padding: 14px; }
+  label { display: block; font-size: 30px; color: #ff2bd1; }
+  span { letter-spacing: 6px; }
+  div { outline: 0 solid transparent; }
+  img { border: 6px solid #ff2bd1; padding: 6px; }
+  table { border-collapse: separate; border-spacing: 12px; }
+  th, td { border: 3px solid #ff2bd1; padding: 16px; font-size: 24px; }
+  hr { border: 8px dotted #ff2bd1; }
+  header, footer, main { background: rgba(255, 43, 209, 0.25); padding: 30px; border: 4px solid #ff2bd1; }
+  canvas { border: 5px solid #ff2bd1; }
+  strong, b { font-weight: 100; }
+  ::selection { background: #ff2bd1; }
+
+  /* Site-layout rules like the ones a docs theme has, one level more specific than a bare tag. */
+  .content h1 { font-size: 60px; color: #cc000e; margin: 18px 0 9px; }
+  .content ul > li::before { content: "•"; position: absolute; margin-left: -1.5em; color: #ff2bd1; }
+  .content a:not([class]) { text-decoration: underline; }
+  .content p, .content li { line-height: 3; }
+
+  /* Forced sizes on bare tags, as the Just the Docs theme has. Nothing can outrank these, so the app
+     must not render the tags at all. */
+  h1, h2, h3, h4, h5, h6 { font-size: 52px !important; }
+  th, td { font-size: 30px !important; }
+
+  /* Names the app uses itself, claimed by the page. */
+  #root { display: none; }
+  .MuiBox-root { border: 3px solid #ff2bd1; }
+  .MuiTypography-root { font-family: "Comic Sans MS", cursive; }
+  .MuiButtonBase-root { background: #ff2bd1; }
+  .MuiTooltip-tooltip { font-size: 40px; background: #ff2bd1; }
+
+  .frame { max-width: 1400px; margin: 0 auto; text-align: left; }
+  .note { font-size: 15px; line-height: 1.5; text-transform: none; letter-spacing: 0; word-spacing: 0; text-indent: 0; white-space: normal; }
+</style>
+</head>
+<body>
+<div class="frame content">
+  <h1>Host page heading</h1>
+  <p class="note">Everything above and below the app belongs to this test page and should stay this ugly.</p>
+
+  <div id="wow-flutter"></div>
+
+  <ul><li>Host page list item</li></ul>
+  <button type="button">Host page button</button>
+  <div id="root">A host element that happens to be called #root. It is hidden by the page and must stay hidden.</div>
+</div>
+
+<script src="wow-flutter.js"></script>
+<script>
+  window.wfMount = WowFlutter.mount(document.getElementById('wow-flutter'));
+</script>
+</body>
+</html>
