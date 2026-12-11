@@ -5,8 +5,7 @@ name: Publish to site
 # the site already has this exact build, nothing happens. The site's page that
 # mounts the app lives in the site repo and is not touched from here.
 #
-# The analysis module published is this branch's root wf_core.py, the same file
-# deploy-pages.yml ships.
+# The analysis module published is this branch's root wf_core.py.
 
 on:
   push:
