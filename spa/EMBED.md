@@ -32,7 +32,8 @@ The app is built two ways from the same source.
 - Nothing is set on the page's `<html>` or `<body>`. The app's background and fonts are set on a wrapper inside the mount.
 - No stored theme choice, no Ctrl+Shift+T shortcut, no `setTheme` messages, and the `theme` URL parameter is ignored.
 - No `<h1>`-`<h6>` tags. The title is a `<div role="heading">`.
-- No full-window minimum height and no outer gutters: the host page supplies those.
+- No outer gutters: the host page supplies those.
+- The height still follows the window, so the empty state keeps its spacing. Standalone, the app is at least one window tall. Embedded, it is at least tall enough to end at the bottom of the window (the window height less what the host page puts above it), and never less than three quarters of the window. See `src/components/Layout/useWindowFill.js`.
 
 The `file`, `embed` and `hidePanel` URL parameters work as in the standalone page. They are read from the host page's URL.
 
@@ -55,3 +56,5 @@ Text sizes are in `rem`, so they follow the host page's root font size. A host w
 Serve `dist/embed/` over http and open `embed-test.html`. The app should look as it does standalone, minus the logo and the switch, and the test page around it should keep its own ugly styles.
 
 The comparison that was used when the embed was built: load the same file in the standalone page (dark) and in the embed, then compare the computed styles of every element. They should be identical.
+
+That comparison does not cover positions. Check the empty state by eye as well, at more than one window height: the file box should sit with clear space above and below it, as it does standalone.
