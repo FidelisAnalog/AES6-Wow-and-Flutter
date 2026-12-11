@@ -1,0 +1,37 @@
+name: Publish to site
+
+# On every push to production: build the embed and open (or update) one pull
+# request in the site repo with the app's script and its analysis module. If
+# the site already has this exact build, nothing happens. The site's page that
+# mounts the app lives in the site repo and is not touched from here.
+#
+# The analysis module published is this branch's root wf_core.py, the same file
+# deploy-pages.yml ships.
+
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    uses: FidelisAnalog/tool-publish/.github/workflows/publish.yml@v1
+    with:
+      tool: wow-flutter
+      target_repo: FidelisAnalog/Documentation
+      app_client_id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
+      source_ref: production
+      runtime: node
+      working_directory: spa
+      build: |
+        npm ci
+        npm run build:embed
+      files: |
+        spa/dist/embed/wow-flutter.js => assets/tools/wow-flutter/wow-flutter.js
+        wf_core.py => assets/tools/wow-flutter/python/wf_core.py
+      merge: manual
+    secrets:
+      app_private_key: ${{ secrets.PUBLISH_APP_PRIVATE_KEY }}
